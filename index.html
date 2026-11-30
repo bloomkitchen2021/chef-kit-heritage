@@ -144,15 +144,44 @@
     </label>
     <div id="draftList"></div>
   </section>
-  <section id="portfolio" class="wrap" style="padding:2rem 0;">
+ <section id="portfolio" class="wrap" style="padding:2rem 0;">
   <h2>Chef Kit 代表作</h2>
-  <iframe
-    title="Chef Kit 公開作品集"
-    src="https://drive.google.com/embeddedfolderview?id=1PZ6UFokrzStZ05sZ8SF_OEMT-Rv3wTNV#grid"
-    loading="lazy"
-    style="width:100%;height:520px;border:0;">
-  </iframe>
+
+  <div class="chef-works">
+    <a class="chef-work" href="library/chef-kit-hainanese-chicken-rice.pdf">
+      <h3>海南雞飯</h3>
+      <p>從雞肉、雞飯到配醬，收錄在一份可打印的廚房食譜卡。</p>
+      <span>閱讀食譜 PDF →</span>
+    </a>
+
+    <a class="chef-work" href="library/chef-kit-roots-and-craft-notebook.pdf">
+      <h3>Roots &amp; Craft · 三味點心</h3>
+      <p>金魚蝦餃、黑椒黑天鵝芋角與客家釀雙拼，記錄三道作品的手藝與來處。</p>
+      <span>翻開作品集 PDF →</span>
+    </a>
+  </div>
 </section>
+
+<style>
+  .chef-works {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+  .chef-work {
+    display: block;
+    padding: 20px;
+    border: 1px solid #c9cdbf;
+    border-top: 3px solid #173c31;
+    background: #faf7ef;
+    color: #243c31;
+    text-decoration: none;
+  }
+  .chef-work h3 { margin: 0 0 8px; }
+  .chef-work p { margin: 0 0 16px; }
+  .chef-work span { text-decoration: underline; text-underline-offset: 3px; }
+  .chef-work:hover, .chef-work:focus-visible { background: #f1ecdf; }
+</style>
 </main>
 
 <footer><div class="wrap">Chef Kit Heritage · Hing Kit Wong</div></footer>
