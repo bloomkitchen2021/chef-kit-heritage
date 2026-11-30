@@ -1,252 +1,109 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#163b31">
-<meta name="description" content="Hing Kit Wong 的厨艺工作室，收录粤式点心、客家家常菜、马来西亚风味与菜单研发手记。">
-<title>Chef Kit Heritage · Hing Kit Wong 厨艺工作室</title>
-<style>
-:root{color-scheme:light;--ink:#163b31;--muted:#455b50;--gold:#dfc598;--paper:#f9f7f1;--line:#c7cec3;font-family:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{margin:0;font-size:1rem;line-height:1.65}a{color:inherit}a:focus-visible{outline:3px solid #b87323;outline-offset:5px}.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}.top{border-top:5px solid var(--ink);border-bottom:1px solid var(--line)}.top .wrap,footer .wrap{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}.wordmark{font:600 1.1rem Georgia,serif;letter-spacing:.045em}.top a,footer a{font-size:.94rem;text-underline-offset:.3em}
-.hero{background:var(--ink);color:var(--paper);overflow:hidden}.cover{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;min-height:460px;padding-block:52px}.motto{font:italic 1.14rem Georgia,serif;color:var(--gold);margin:0 0 12px}.hero h1{font:normal clamp(3.6rem,7vw,6.4rem)/.96 Georgia,"Times New Roman",serif;letter-spacing:-.05em;margin:0}.hero h1 span{display:block}.intro{margin:20px 0 22px;max-width:31em;color:#e1e9df}.cta{display:inline-block;padding:11px 22px;border-radius:3px;background:#f3e5c9;color:#173d32;font-weight:bold;text-decoration:none}.cta:hover{background:white}.gate{margin:8px 0 0;color:#d3ded5;font-size:.9rem}
-.shelf{display:grid;place-items:center;padding:16px 12px 16px 20px}.book{display:flex;align-items:center;justify-content:space-between;position:relative;width:min(100%,264px);aspect-ratio:.76;color:#302f24;background:repeating-linear-gradient(90deg,#0000 0 2px,#ad8b5120 2px 3px),#e6d5b0;border:1px solid #bfad88;border-left:14px solid #ac986f;box-shadow:5px 4px 0 #d9cbaa,7px 6px 0 #a29376,12px 11px 0 #102d25;transform:rotate(4deg);padding:30px 26px}.book:before{content:"";position:absolute;inset:11px;border:1px solid #927b55}.book-title{writing-mode:vertical-rl;letter-spacing:.14em;font:600 clamp(2rem,4vw,3rem)/1.18 "Songti SC","Noto Serif CJK TC",serif}.book-author{writing-mode:vertical-rl;font:.85rem Georgia,serif;letter-spacing:.08em}.seal{display:inline-block;border:2px solid #973e2d;color:#973e2d;padding:3px 5px;font:700 1.1rem Georgia,serif}
-section.collection{padding-block:44px 38px}h2{font:600 clamp(1.6rem,3vw,2.3rem)/1.3 Georgia,"Songti SC",serif;margin:0 0 18px}.features{display:grid;grid-template-columns:1fr 1fr;gap:20px}.feature{display:block;border-top:3px solid var(--ink);background:#e9eee6;padding:21px 23px;text-decoration:none}.feature:nth-child(2){background:#f1ebdc;border-color:#8f7043}.feature:hover h3{text-decoration:underline;text-underline-offset:.2em}h3{margin:0;font-size:1.25rem}.feature p,dd{color:var(--muted)}.feature p{margin:6px 0 12px}.feature small{font-size:.9rem;text-decoration:underline;text-underline-offset:.25em}.archive{padding-bottom:44px}dl{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}dl div{padding:14px 0;border-top:1px solid var(--line)}dt{font-weight:650}dd{margin:3px 0 0}.chef{background:#e9ede6;padding:32px 0}.chef p{max-width:47em;margin:0}.chef h2{font-size:1.55rem;margin-bottom:10px}footer{font-size:.9rem}footer .wrap{min-height:64px}
-@media(max-width:650px){.wrap{width:calc(100% - 36px)}.top .wrap{min-height:55px}.cover{grid-template-columns:minmax(0,1fr) 88px;gap:4px;min-height:0;padding-block:36px}.hero h1{font-size:clamp(2.8rem,10vw,3.7rem)}.shelf{padding:0 5px 0 0;align-self:start;margin-top:28px}.book{width:68px;padding:7px 5px;border-left-width:4px;box-shadow:2px 2px 0 #c8b891,4px 4px 0 #102d25}.book:before{inset:3px}.book-title{font-size:1rem}.book-author,.seal{display:none}.book{justify-content:center}.intro{margin-block:16px}.features,dl{grid-template-columns:1fr}.features{gap:13px}.feature{padding:17px 19px}.collection.collection{padding-block:30px}.archive{padding-bottom:30px}}
-@media(max-width:360px){.cover{grid-template-columns:1fr}.shelf{display:none}}
-
-.search-box{margin-top:24px;max-width:520px}.search-box input{width:100%;max-width:520px;padding:14px 18px;border:none;border-radius:8px;font:inherit;font-size:1rem;color:#173c31;background:#fff}.search-box input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.search-box ul{margin:0;padding:0;list-style:none}.search-box li a{display:block;padding:8px 0;color:white}.search-box p{margin:6px 0 0;color:#e3ebdf;font-size:.95rem}.search-box p:empty{display:none}.feature{color:inherit}.feature p{margin-bottom:0}.feature h3{font-family:Georgia,"Noto Serif CJK TC",serif}.collection+.collection{padding-top:0}.intro{line-height:1.85}.chef p+p{margin-top:10px}.top nav{display:flex;gap:16px}.search-box label{display:block;margin-bottom:5px}.archive dt{font-weight:700}:target{scroll-margin-top:16px}@media(max-width:650px){.cover{position:relative;display:block}.shelf{position:absolute;top:24px;right:0}.hero h1{max-width:calc(100% - 78px)}.search-box{width:100%}.features{gap:14px}}@media(max-width:360px){.shelf{display:none}.hero h1{max-width:100%}}
-#recipe-form{display:grid;gap:.8rem;margin:1rem 0}#recipe-form label{display:grid;gap:.25rem;font-weight:600}#recipe-form input,#recipe-form textarea,#recipe-form select{font:inherit;padding:.6rem;border:1px solid #859787;border-radius:.3rem;max-width:100%;width:100%}#recipes button{font:inherit;background:#163b31;color:white;padding:.5rem 1rem;border:none;border-radius:.25rem;cursor:pointer}#recipes summary{cursor:pointer;text-decoration:underline;padding:.7rem 0}.recipe-card{padding:1rem 0;border-top:1px solid #bbc6bc}.recipe-card p{white-space:pre-wrap;overflow-wrap:anywhere}.recipe-card h4{margin:1rem 0 0}.recipe-card p{margin:.3rem 0 .8rem}#print-recipe{display:none}@media print{body:has(#print-recipe)>:not(#print-recipe){display:none!important}#print-recipe{display:block;color:black;font-size:12pt}@page{size:A4;margin:16mm}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c31">
+  <title>Chef Kit Heritage｜Hing Kit Wong 廚藝手記</title>
+  <meta name="description" content="馬來西亞廚師 Hing Kit Wong 的點心手記、客家味道與廚房配方典藏。">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #faf7ef; color: #173c31; font: 16px/1.65 system-ui, sans-serif }
+    header, main, footer { padding: 24px max(6vw, calc((100vw - 1000px) / 2)) }
+    header { background: #173c31; color: #faf7ef; padding-top: 48px; padding-bottom: 44px }
+    header small { color: #e5c899; letter-spacing: .15em }
+    h1, h2, h3 { font-family: Georgia, "Songti TC", serif }
+    h1 { margin: 12px 0; font-size: clamp(42px, 8vw, 80px); line-height: 1.05 }
+    h1 em { color: #ead4ab; font-weight: normal }
+    header p { max-width: 36em; margin: 14px 0 22px }
+    .button { display: inline-block; background: #ead4ab; color: #173c31; padding: 10px 18px; border-radius: 3px; text-decoration: none; font-weight: 650 }
+    h2 { margin: 12px 0 }
+    label { display: block; margin-bottom: 5px }
+    input { width: 100%; max-width: 560px; padding: 12px; border: 1px solid #99a69b; border-radius: 4px; font: inherit }
+    #list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 14px; margin: 18px 0 26px }
+    .card { display: block; background: #f0ede3; border-top: 2px solid #80927f; padding: 16px 18px; color: inherit; text-decoration: none }
+    .card:hover { background: #e6ebdf }
+    .card[hidden] { display: none }
+    h3 { margin: 0 0 5px; font-size: 21px }
+    .card p { margin: 0; color: #475c50 }
+    a:focus-visible, input:focus-visible { outline: 3px solid #af792b; outline-offset: 3px }
+    footer { border-top: 1px solid #ccd1c4; font-size: 14px }
+  </style>
 </head>
-<body id="top">
-<header class="top"><div class="wrap"><b class="wordmark" lang="en">Hing Kit Wong</b><nav aria-label="主導覽"><a href="#recipes">我的食譜</a><a href="#works">我的典藏</a><a href="#about">關於我</a></nav></div></header>
-<main><section class="hero" aria-labelledby="brand"><div class="wrap cover"><div>
-<p class="motto" lang="en">Roots • Craft • Legacy</p><h1 id="brand" lang="en">Chef Kit <span>Heritage</span></h1>
-<p class="intro"><p>我從五星級酒店的點心廚房起步，跟著師傅學手藝。後來到不同國家的廚房工作，和當地的廚師交流做點心的心得。<br>
-這裡收錄了我一路累積的食譜與經驗，也記下了師傅教過我的傳統手藝，以及這些年我想留住的味道。</p>
-<a class="cta" href="#works">翻開廚藝手記</a>
-<div class="search-box" role="search"><label for="query">搜尋典藏</label><input id="query" type="search" placeholder="搜尋蝦餃、燒賣、豬腳醋、海南雞飯、Rendang..." autocomplete="off" aria-controls="hits"><p id="count" role="status"></p><ul id="hits"></ul></div></div>
-<div class="shelf" aria-hidden="true"><div class="book"><span class="book-author">Hing Kit Wong</span><span class="seal">點</span><span class="book-title">點心手記</span></div></div></div></section>
-<section class="wrap collection" id="recipes"><h2>我的食譜</h2><div id="recipe-list"></div>
-  <div id="recipe-list">
+<body>
+  <header>
+    <small>ROOTS · CRAFT · LEGACY</small>
+    <h1>Chef Kit <em>Heritage</em></h1>
+    <p>我是 Hing Kit Wong，在馬來西亞的五星級酒店跟師傅學做點心，後來到不同國家的廚房工作。這裡留下了我用過的配方、手上的工藝，還有家裡熟悉的味道。</p>
+    <a class="button" href="./library/Chef_Kit_點心手記_V5_最终校核母稿 (1) (1).pdf">翻開《點心手記》 ↗</a>
+  </header>
 
-<article class="recipe-card">
+  <main>
+    <h2>我的廚藝典藏</h2>
+    <label for="search">搜尋典藏</label>
+    <input id="search" type="search" placeholder="例如：蝦餃、上湯、Rendang、海南雞飯">
+    <div id="list">
 
-<h3>📖 點心手記</h3>
+      <a class="card" href="./library/Chef_Kit_點心手記_V5_最终校核母稿 (1) (1).pdf" data-words="点心手记 虾饺 烧卖 小笼包 叉烧包 har gow siu mai">
+        <h3>點心手記</h3><p>蝦餃、燒賣、小籠包與傳統叉燒包。</p>
+      </a>
 
-<p>
-收錄蝦餃、燒賣、小籠包、
-流沙包與點心工藝筆記。
-</p>
+      <a class="card" href="./library/chef-kit-malay-recipes.pdf" data-words="马来西亚 马来餐 咖喱 椰浆饭 仁当">
+        <h3>馬來西亞味道</h3><p>Rendang、Nasi Lemak、Laksa 與 Roti Canai。</p>
+      </a>
 
-<a href="library/Chef_Kit_點心手記_V5_最终完整版.docx">
-打開文件 →
-</a>
+      <a class="card" href="./library/chef-kit-chinese-recipes.pdf" data-words="中餐斤两 猪脚醋 盐焗鸡 梅菜扣肉">
+        <h3>中餐典藏</h3><p>豬腳醋、鹽焗雞、梅菜扣肉與粵式宴席菜。</p>
+      </a>
 
-</article>
+      <a class="card" href="./library/chef-kit-desserts.pdf" data-words="甜点 糕点 杨枝甘露 酥皮泡芙 杏仁露">
+        <h3>甜點、糕點與糖水</h3><p>杏仁露、楊枝甘露、芒果布丁與烘焙筆記。</p>
+      </a>
 
-<article class="recipe-card">
+      <a class="card" href="./library/chef-kit-sauces.pdf" data-words="酱料 腌料 XO酱 黑椒酱 牛柳汁">
+        <h3>醬料與醃料</h3><p>XO 醬、黑椒醬、牛柳汁與燒味醃料。</p>
+      </a>
 
-<h3>🥢 中餐典藏</h3>
+      <a class="card" href="./library/chef-kit-soups.pdf" data-words="汤 上汤 高汤 老火汤 酸辣汤">
+        <h3>湯與高湯</h3><p>新舊兩版上湯、老火湯與湯餃用湯。</p>
+      </a>
 
-<p>
-客家菜、粵菜、
-宴會菜與經典中餐。
-</p>
+      <a class="card" href="./library/chef-kit-hainanese-chicken-rice.pdf" data-words="海南鸡饭 鸡油饭 白切鸡 辣椒酱 hainanese chicken rice">
+        <h3>海南雞飯</h3><p>從浸雞、雞油飯到三款佐醬的廚房配方。</p>
+      </a>
 
-<a href="library/中餐斤两.pdf">
-打開文件 →
-</a>
+      <a class="card" href="./library/chef-kit-roots-and-craft-notebook.pdf" data-words="根与匠艺 三味点心 金鱼虾饺 黑天鹅芋角 客家酿 研发">
+        <h3>Roots &amp; Craft｜根與匠藝</h3><p>金魚蝦餃、黑天鵝芋角與客家釀雙拼的菜單、故事和研發手記。</p>
+      </a>
 
-</article>
+      <a class="card" href="./library/mhstorytelling 1.pdf">
+        <h3>MH Storytelling</h3><p>閱讀 PDF ↗</p>
+      </a>
 
-<article class="recipe-card">
+    </div>
+    <p id="status" role="status"></p>
+  </main>
 
-<h3>🇲🇾 馬來西亞味道</h3>
+  <footer>Chef Kit Heritage · Hing Kit Wong</footer>
 
-<p>
-Rendang、Laksa、
-Satay、海南雞飯。
-</p>
+  <script>
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll(".card")];
+    const normalize = text => text.normalize("NFKC").toLowerCase();
 
-<a href="library/malay recipes.pdf">
-打開文件 →
-</a>
-
-</article>
-
-<article class="recipe-card">
-
-<h3>🍶 醬料資料庫</h3>
-
-<p>
-XO醬、Sambal、
-咖哩醬與基礎醬汁。
-</p>
-
-<a href="library/酱料^LJ腌料，装饰.pdf">
-打開文件 →
-</a>
-
-</article>
-
-<article class="recipe-card">
-
-<h3>🥣 老火湯館</h3>
-
-<p>
-上湯、高湯、
-藥膳湯與老火湯。
-</p>
-
-<a href="library/汤.pdf">
-打開文件 →
-</a>
-
-</article>
-
-<article class="recipe-card">
-
-<h3>🍮 糖水與糕點</h3>
-
-<p>
-楊枝甘露、
-芒果布丁、
-中式糕點。
-</p>
-
-<a href="library/甜点，糕点，糖水.doc">
-打開文件 →
-</a>
-
-</article>
-
-</div>
-
-<details id="edit-recipes"><summary>新增自己的食譜</summary><form id="recipe-form">
-<label>菜名<input name="name" required maxlength="150" placeholder="例如：蝦餃皮"></label>
-<label>版本<input name="version" required maxlength="100" placeholder="例如：飲茶版 V1"></label>
-<label>分類<select name="category"></select></label>
-<label>別名或英文名<input name="aliases" maxlength="250"></label>
-<label>材料與用量<textarea name="ingredients" required rows="5" placeholder="每行一項，保留你原本的斤兩或克數"></textarea></label>
-<label>做法<textarea name="method" required rows="5"></textarea></label>
-<label>備註／來源<textarea name="notes" rows="2"></textarea></label>
-<button>加入食譜並下載新版網頁</button></form><p>下載的網頁會包含目前所有食譜。把它上傳到 GitHub 並取代 index.html，訪客就能看到更新。</p><button type="button" id="download-page">再下載目前版本</button></details><p role="status" id="recipe-status"></p></section><section class="collection wrap" id="works"><h2>我的典藏</h2><div class="features">
-<article class="feature" id="notes" data-alias="点心手记"><h3>《點心手記》</h3><p>同樣叫蝦餃皮，我手上就留著幾個版本。寫這本手記，是想把每一版的用量、手法和當時的用途都記清楚，以後自己翻得明白，也教得明白。</p></article>
-<article class="feature" id="roots" data-alias="根与匠艺 roots and craft 客家酿"><h3 lang="en">Roots &amp; Craft</h3><p>金魚蝦餃、黑天鵝芋角與客家釀雙拼，記下點心案板上的手藝，也留下家裡過年的味道。</p></article></div></section>
-<section class="collection wrap" id="signature"><h2 lang="en">Signature Collection</h2><div class="features">
-<article class="feature" id="goldfish" data-alias="金鱼虾饺 水晶虾饺 har gau"><h3 lang="en">Goldfish Har Gow</h3><p>以金魚造型呈現傳統蝦餃，象徵年年有餘。</p></article>
-<article class="feature" id="swan" data-alias="黑天鹅芋角 黑椒 黑天鵝芋角 蜂巢芋角"><h3 lang="en">Black Pepper Swan Taro Puff</h3><p>取材自傳統蜂巢芋角工藝，結合現代視覺設計。</p></article></div></section>
-<section class="wrap archive"><h2>工作室收藏</h2><dl><div id="category-1" data-alias="点心手记 虾饺 烧卖 har gow siu mai shumai"><dt>點心手記</dt><dd>包種、麵皮、餡料與成品，從蝦餃皮到燒賣。</dd></div>
-<div id="category-2" data-alias="中餐典藏 猪脚醋 猪脚姜 豬腳薑"><dt>中餐典藏</dt><dd>記下家常菜與宴席菜，從豬腳醋說起。</dd></div>
-<div id="category-3" data-alias="马来西亚味道 海南鸡饭 仁當 仁当 rendang hainanese chicken rice"><dt>馬來西亞味道</dt><dd>從海南雞飯到 Rendang，收藏熟悉的南洋味道。</dd></div>
-<div id="category-4" data-alias="酱料资料库 酱汁 sauce"><dt>醬料資料庫</dt><dd>基礎醬汁、調味配方與廚房筆記。</dd></div>
-<div id="category-5" data-alias="糖水与糕点 杨枝甘露 莲子羹 dessert"><dt>糖水與糕點</dt><dd>楊枝甘露、蓮子羹與餐後甜點。</dd></div>
-<div id="category-6" data-alias="老火汤 汤底 高汤 soup stock"><dt>老火湯</dt><dd>記錄煲湯用料、火候與出湯心得。</dd></div>
-<div id="category-7" data-alias="产品研发 试菜 成本 菜单 研發"><dt>產品研發</dt><dd>從試菜、擺盤、成本到菜單定稿。</dd></div>
-<div id="category-8" data-alias="酒店管理与培训 培训 开业筹备 备货 training"><dt>酒店管理與培訓</dt><dd>開業籌備、團隊講義、備貨安排與出品流程。</dd></div></dl></section>
-<section class="chef" id="about"><div class="wrap"><h2>關於 Hing Kit Wong</h2><p>我是 Hing Kit Wong。出生於馬來西亞，以粵式點心為起點。</p><p>曾於迪拜、新加坡、紐西蘭、倫敦、毛里求斯、馬爾代夫及馬來西亞酒店廚房工作。</p><p>多年來習慣把配方、試菜記錄、成本資料和研發過程保留下來。Chef Kit Heritage 正是這些筆記與經驗的數位典藏館。</p></div></section></main>
-<script type="application/json" id="recipe-data">[]</script><footer><div class="wrap"><span>Chef Kit Heritage</span><a href="#top">回到頁首</a></div></footer>
-<script>
-const query = document.getElementById('query');
-const hits = document.getElementById('hits');
-const count = document.getElementById('count');
-function normalize(text) {
-  const traditional = '蝦餃燒賣豬腳醋雞飯馬來西亞魚鵝點記藝釀醬湯蘭餘';
-  const simplified  = '虾饺烧卖猪脚醋鸡饭马来西亚鱼鹅点记艺酿酱汤兰余';
-  return Array.from(text.normalize('NFKC').toLowerCase(), c => {
-    const i = traditional.indexOf(c);
-    return i < 0 ? c : simplified[i];
-  }).join('');
-}
-const entries = Array.from(document.querySelectorAll('[data-alias]'), node => ({
-  id: node.id,
-  title: node.querySelector('h3,dt').textContent,
-  searchable: normalize(node.textContent + ' ' + node.dataset.alias)
-}));
-query.addEventListener('input', () => {
-  const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
-  hits.replaceChildren();
-  count.textContent = '';
-  if (!terms.length) return;
-  const matches = entries.filter(entry => terms.every(term => entry.searchable.includes(term)));
-  count.textContent = matches.length ? '找到 ' + matches.length + ' 項，點選查看。' : '公開典藏暫無相符項目，可試其他菜名或分類。';
-  for (const entry of matches) {
-    const li = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = '#' + entry.id;
-    link.textContent = entry.title;
-    li.append(link);
-    hits.append(li);
-  }
-});
-
-const recipeData = document.getElementById('recipe-data');
-const recipes = JSON.parse(recipeData.textContent);
-const basePage = '<!doctype html>\n' + document.documentElement.outerHTML;
-const originalData = recipeData.outerHTML;
-const editor = document.getElementById('recipe-form');
-const recipeList = document.getElementById('recipe-list');
-const statusLine = document.getElementById('recipe-status');
-function textNode(tag, value){
-  const node = document.createElement(tag);
-  node.textContent = value;
-  return node;
-}
-function downloadPage(){
-  const cleanData = JSON.stringify(recipes).replace(/</g,'\\u003c');
-  const updated = recipeData.cloneNode(false);
-  updated.textContent = cleanData;
-  const html = basePage.replace(originalData, () => updated.outerHTML);
-  const url = URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'index.html';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
-}
-function showRecipe(r){
-  const card = document.createElement('article');
-  card.className = 'recipe-card';
-  card.id = r.id;
-  const title = r.name+' · '+r.version;
-  card.append(textNode('h3',title),textNode('p',r.category));
-  for(const [label,value] of [['材料與用量',r.ingredients],['做法',r.method],['備註／來源',r.notes]]){
-    if(value)card.append(textNode('h4',label),textNode('p',value));
-  }
-  const print = textNode('button','打印這一版／存為 PDF');
-  print.type = 'button';
-  print.onclick = ()=>{
-    document.getElementById('print-recipe')?.remove();
-    const sheet = card.cloneNode(true);
-    sheet.id = 'print-recipe';
-    sheet.querySelector('button').remove();
-    sheet.prepend(textNode('p','Chef Kit Heritage · Hing Kit Wong'));
-    document.body.append(sheet);
-    window.addEventListener('afterprint',()=>sheet.remove(),{once:true});
-    window.print();
-  };
-  card.append(print);
-  recipeList.prepend(card);
-  entries.unshift({id:r.id,title,searchable:normalize(Object.values(r).join(' '))});
-}
-document.querySelectorAll('.archive dt').forEach(node=>editor.elements.category.add(new Option(node.textContent,node.textContent)));
-recipes.forEach(showRecipe);
-editor.addEventListener('submit',event=>{
-  event.preventDefault();
-  const row=Object.fromEntries(Array.from(new FormData(editor),([key,value])=>[key,value.trim()]));
-  if(!row.name || !row.version || !row.ingredients || !row.method){
-    statusLine.textContent='請填寫菜名、版本、材料和做法。';return;
-  }
-  row.id='recipe-'+crypto.randomUUID();
-  recipes.push(row);
-  showRecipe(row);
-  editor.reset();
-  query.dispatchEvent(new Event('input'));
-  downloadPage();
-  statusLine.textContent='已加入「'+row.name+' · '+row.version+'」。請保留剛下載的新版網頁。';
-});
-document.getElementById('download-page').onclick = downloadPage;
-</script></body></html>
+    search.addEventListener("input", () => {
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const card of cards) {
+        const text = normalize([
+          card.textContent, card.dataset.words || "", card.getAttribute("href")
+        ].join(" "));
+        card.hidden = !terms.every(term => text.includes(term));
+        if (!card.hidden) count++;
+      }
+      document.getElementById("status").textContent = !terms.length ? ""
+        : count ? "找到 " + count + " 份典藏。" : "未找到相符典藏，可試其他菜名。";
+    });
+  </script>
+</body>
+</html>
