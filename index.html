@@ -2,108 +2,397 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#173c31">
-  <title>Chef Kit Heritage｜Hing Kit Wong 廚藝手記</title>
-  <meta name="description" content="馬來西亞廚師 Hing Kit Wong 的點心手記、客家味道與廚房配方典藏。">
+  <title>Chef Kit Heritage｜廚藝手記</title>
   <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #faf7ef; color: #173c31; font: 16px/1.65 system-ui, sans-serif }
-    header, main, footer { padding: 24px max(6vw, calc((100vw - 1000px) / 2)) }
-    header { background: #173c31; color: #faf7ef; padding-top: 48px; padding-bottom: 44px }
-    header small { color: #e5c899; letter-spacing: .15em }
-    h1, h2, h3 { font-family: Georgia, "Songti TC", serif }
-    h1 { margin: 12px 0; font-size: clamp(42px, 8vw, 80px); line-height: 1.05 }
-    h1 em { color: #ead4ab; font-weight: normal }
-    header p { max-width: 36em; margin: 14px 0 22px }
-    .button { display: inline-block; background: #ead4ab; color: #173c31; padding: 10px 18px; border-radius: 3px; text-decoration: none; font-weight: 650 }
-    h2 { margin: 12px 0 }
-    label { display: block; margin-bottom: 5px }
-    input { width: 100%; max-width: 560px; padding: 12px; border: 1px solid #99a69b; border-radius: 4px; font: inherit }
-    #list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 14px; margin: 18px 0 26px }
-    .card { display: block; background: #f0ede3; border-top: 2px solid #80927f; padding: 16px 18px; color: inherit; text-decoration: none }
-    .card:hover { background: #e6ebdf }
-    .card[hidden] { display: none }
-    h3 { margin: 0 0 5px; font-size: 21px }
-    .card p { margin: 0; color: #475c50 }
-    a:focus-visible, input:focus-visible { outline: 3px solid #af792b; outline-offset: 3px }
-    footer { border-top: 1px solid #ccd1c4; font-size: 14px }
+    :root {
+      --green:#173c31; --paper:#faf7ef; --gold:#ead4ab;
+      --ink:#243c31; --line:#c9cdbf;
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:0; color:var(--ink); background:var(--paper);
+      font:16px/1.65 system-ui,sans-serif;
+    }
+    .wrap { width:min(100% - 36px,1000px); margin:auto }
+    header { background:var(--green); color:var(--paper); padding:36px 0 }
+    header small { color:var(--gold); letter-spacing:.14em }
+    h1,h2,h3 { font-family:Georgia,"Songti TC",serif; line-height:1.25 }
+    h1 { margin:12px 0; font-size:clamp(40px,7vw,78px) }
+    h1 em { color:var(--gold); font-weight:normal }
+    header p { max-width:38em }
+    section { margin:30px 0 }
+    a { color:inherit; text-underline-offset:4px }
+    button,.btn {
+      display:inline-block; border:0; border-radius:4px;
+      background:var(--green); color:white; padding:9px 14px;
+      text-decoration:none; cursor:pointer; font:inherit;
+    }
+    header .btn { background:var(--gold); color:var(--green) }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+    button:disabled { opacity:.55; cursor:wait }
+    input,textarea,select { font:inherit }
+    input:not([type=checkbox]),textarea,select {
+      display:block; width:100%; padding:9px 11px;
+      border:1px solid #a9b2a4; border-radius:4px; background:white;
+    }
+    label { display:block; margin:9px 0 }
+    textarea { min-height:75px }
+    .grid {
+      display:grid; gap:12px;
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+    }
+    .card,fieldset,article {
+      background:#fffdf7; border:1px solid var(--line);
+      border-top:2px solid #86947d; padding:16px; margin:12px 0;
+    }
+    .card { display:block; text-decoration:none; margin:0 }
+    .card:hover { background:#edf0e6 }
+    h3 { margin:0 0 6px }
+    .card p { margin:0 }
+    .text { white-space:pre-wrap; overflow-wrap:anywhere }
+    .muted { color:#536356 }
+    [hidden] { display:none!important }
+    :focus-visible { outline:3px solid #ba822b; outline-offset:3px }
+    footer { padding:18px 0; border-top:1px solid var(--line) }
+    #printArea { display:none }
+    @media print {
+      @page { size:A4; margin:16mm }
+      body.printing > :not(#printArea) { display:none!important }
+      body.printing #printArea { display:block }
+      #printArea article { background:white; border:0; padding:0 }
+      #printArea h4 { break-after:avoid }
+    }
   </style>
 </head>
 <body>
-  <header>
+<header>
+  <div class="wrap">
     <small>ROOTS · CRAFT · LEGACY</small>
     <h1>Chef Kit <em>Heritage</em></h1>
-    <p>我是 Hing Kit Wong，在馬來西亞的五星級酒店跟師傅學做點心，後來到不同國家的廚房工作。這裡留下了我用過的配方、手上的工藝，還有家裡熟悉的味道。</p>
-    <a class="button" href="./library/Chef_Kit_點心手記_V5_最终校核母稿 (1) (1).pdf">翻開《點心手記》 ↗</a>
-  </header>
-
-  <main>
-    <h2>我的廚藝典藏</h2>
-    <label for="search">搜尋典藏</label>
-    <input id="search" type="search" placeholder="例如：蝦餃、上湯、Rendang、海南雞飯">
-    <div id="list">
-
-      <a class="card" href="./library/Chef_Kit_點心手記_V5_最终校核母稿 (1) (1).pdf" data-words="点心手记 虾饺 烧卖 小笼包 叉烧包 har gow siu mai">
-        <h3>點心手記</h3><p>蝦餃、燒賣、小籠包與傳統叉燒包。</p>
-      </a>
-
-      <a class="card" href="./library/chef-kit-malay-recipes.pdf" data-words="马来西亚 马来餐 咖喱 椰浆饭 仁当">
-        <h3>馬來西亞味道</h3><p>Rendang、Nasi Lemak、Laksa 與 Roti Canai。</p>
-      </a>
-
-      <a class="card" href="./library/chef-kit-chinese-recipes.pdf" data-words="中餐斤两 猪脚醋 盐焗鸡 梅菜扣肉">
-        <h3>中餐典藏</h3><p>豬腳醋、鹽焗雞、梅菜扣肉與粵式宴席菜。</p>
-      </a>
-
-      <a class="card" href="./library/chef-kit-desserts.pdf" data-words="甜点 糕点 杨枝甘露 酥皮泡芙 杏仁露">
-        <h3>甜點、糕點與糖水</h3><p>杏仁露、楊枝甘露、芒果布丁與烘焙筆記。</p>
-      </a>
-
-      <a class="card" href="./library/chef-kit-sauces.pdf" data-words="酱料 腌料 XO酱 黑椒酱 牛柳汁">
-        <h3>醬料與醃料</h3><p>XO 醬、黑椒醬、牛柳汁與燒味醃料。</p>
-      </a>
-
-      <a class="card" href="./library/chef-kit-soups.pdf" data-words="汤 上汤 高汤 老火汤 酸辣汤">
-        <h3>湯與高湯</h3><p>新舊兩版上湯、老火湯與湯餃用湯。</p>
-      </a>
-
-      <a class="card" href="./library/chef-kit-hainanese-chicken-rice.pdf" data-words="海南鸡饭 鸡油饭 白切鸡 辣椒酱 hainanese chicken rice">
-        <h3>海南雞飯</h3><p>從浸雞、雞油飯到三款佐醬的廚房配方。</p>
-      </a>
-
-      <a class="card" href="./library/chef-kit-roots-and-craft-notebook.pdf" data-words="根与匠艺 三味点心 金鱼虾饺 黑天鹅芋角 客家酿 研发">
-        <h3>Roots &amp; Craft｜根與匠藝</h3><p>金魚蝦餃、黑天鵝芋角與客家釀雙拼的菜單、故事和研發手記。</p>
-      </a>
-
-      <a class="card" href="./library/mhstorytelling 1.pdf">
-        <h3>MH Storytelling</h3><p>閱讀 PDF ↗</p>
-      </a>
-
+    <p>我是 Hing Kit Wong，在馬來西亞的五星級酒店跟師傅學做點心。
+      這裡留下了我走過不同廚房後，想保留的配方、手藝和家鄉味道。</p>
+    <div class="actions">
+      <a class="btn" id="bookLink">翻開《點心手記》</a>
+      <a class="btn" id="publicLink" target="_blank" rel="noopener" hidden>公開作品 ↗</a>
+      <a class="btn" id="adminLink" target="_blank" rel="noopener" hidden>主廚後台 ↗</a>
     </div>
-    <p id="status" role="status"></p>
-  </main>
+  </div>
+</header>
 
-  <footer>Chef Kit Heritage · Hing Kit Wong</footer>
+<main class="wrap">
+  <section id="library">
+    <h2>食譜典藏</h2>
+    <label>搜尋典藏
+      <input type="search" id="bookSearch" placeholder="例如：上湯、Rendang、海南雞飯">
+    </label>
+    <div class="grid" id="books"></div>
+    <p id="bookStatus" role="status"></p>
+  </section>
 
-  <script>
-    const search = document.getElementById("search");
-    const cards = [...document.querySelectorAll(".card")];
-    const normalize = text => text.normalize("NFKC").toLowerCase();
+  <section id="studio" hidden>
+    <h2>我的研發手記</h2>
+    <div class="actions">
+      <button id="newButton">新增手記</button>
+      <button id="refreshButton">重新整理</button>
+    </div>
+    <p id="message" role="status"></p>
 
-    search.addEventListener("input", () => {
-      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
-      let count = 0;
-      for (const card of cards) {
-        const text = normalize([
-          card.textContent, card.dataset.words || "", card.getAttribute("href")
-        ].join(" "));
-        card.hidden = !terms.every(term => text.includes(term));
-        if (!card.hidden) count++;
+    <form id="editor" hidden>
+      <fieldset>
+        <legend>私人工作稿</legend>
+        <label>名稱<input name="name" required placeholder="例如：黑椒黑天鵝芋角"></label>
+        <label>類型
+          <select name="kind">
+            <option>食譜研發</option><option>菜單</option>
+            <option>創作概念</option><option>其他資料</option>
+          </select>
+        </label>
+        <label>版本<input name="version" value="V1" required></label>
+        <label>菜品故事／菜單理念<textarea name="story"></textarea></label>
+        <label>產量<input name="yield" placeholder="例如：30 件／一批 500g"></label>
+        <label>材料與用量<textarea name="ingredients"></textarea></label>
+        <label>做法<textarea name="method"></textarea></label>
+        <label>這次改了什麼<textarea name="change"></textarea></label>
+        <label>私人成本／內部備註<textarea name="privateNote"></textarea></label>
+        <label>加入照片、Word、PDF 或 Excel
+          <input id="files" type="file" multiple
+            accept="image/*,.pdf,.doc,.docx,.xls,.xlsx">
+        </label>
+        <div id="existingFiles"></div>
+        <div class="actions">
+          <button type="submit">存入私人 Google Drive</button>
+          <button type="button" id="cancelButton">收起</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <section id="publishPanel" hidden>
+      <h2>公開預覽</h2>
+      <p>名稱、版本和故事會放在公開版。選擇要加上的配方內容及附件。</p>
+      <div id="publishOptions"></div>
+      <div id="preview"></div>
+      <div class="actions">
+        <button id="confirmPublish">確認公開</button>
+        <button id="cancelPublish">取消</button>
+      </div>
+    </section>
+
+    <label>搜尋自己的手記
+      <input type="search" id="draftSearch" placeholder="菜名、材料、版本或附件名">
+    </label>
+    <div id="draftList"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Chef Kit Heritage · Hing Kit Wong</div></footer>
+<div id="printArea"></div>
+
+<script>
+/* 部署完成後，把兩條網址貼進引號內。 */
+const ADMIN_URL = "";          // Google Apps Script 部署網址，以 /exec 結尾
+const PUBLIC_FOLDER_URL = "";  // Google Drive「Chef Kit 公開作品」文件夾網址
+
+const books = [
+  ["點心手記","Chef_Kit_點心手記_V5_最终校核母稿 (1) (1).pdf",
+   "蝦餃、燒賣、小籠包與開花叉燒包。","虾饺 烧卖 小笼包 叉烧包 har gow"],
+  ["馬來西亞味道","chef-kit-malay-recipes.pdf",
+   "Rendang、Nasi Lemak、Laksa 與 Roti Canai。","马来西亚 马来餐 椰浆饭"],
+  ["中餐典藏","chef-kit-chinese-recipes.pdf",
+   "豬腳醋、梅菜扣肉與粵式宴席菜。","猪脚醋 盐焗鸡 梅菜扣肉"],
+  ["甜點、糕點與糖水","chef-kit-desserts.pdf",
+   "杏仁露、楊枝甘露、芒果布丁與烘焙。","甜点 糕点 杨枝甘露"],
+  ["醬料與醃料","chef-kit-sauces.pdf",
+   "XO 醬、黑椒醬與燒味醃料。","酱料 腌料 黑椒酱"],
+  ["湯與高湯","chef-kit-soups.pdf",
+   "上湯、老火湯與湯餃用湯。","汤 高汤 上汤"],
+  ["海南雞飯","chef-kit-hainanese-chicken-rice.pdf",
+   "白切雞、雞油飯、佐醬與試做記錄。","海南鸡饭 鸡油饭 chicken rice"],
+  ["Roots & Craft｜根與匠藝","chef-kit-roots-and-craft-notebook.pdf",
+   "金魚蝦餃、黑天鵝芋角與客家釀雙拼。","根与匠艺 客家酿 黑天鹅 金鱼"],
+  ["MH Storytelling","mhstorytelling 1.pdf","閱讀 PDF。","storytelling"]
+];
+
+const $ = id => document.getElementById(id);
+const fields = ["name","kind","version","story","yield","ingredients","method","change","privateNote"];
+const recipeFields = {yield:"產量",ingredients:"材料與用量",method:"做法"};
+const onGoogle = !!(window.google && google.script && google.script.run);
+const siteBase = onGoogle
+  ? "https://bloomkitchen2021.github.io/chef-kit-heritage/"
+  : "./";
+let drafts = [], current = null, selected = null, busy = false;
+
+function text(tag,value) {
+  const n=document.createElement(tag);
+  n.textContent=value || "";
+  return n;
+}
+function link(label,url) {
+  const a=text("a",label);
+  a.href=url; a.target="_blank"; a.rel="noopener";
+  return a;
+}
+function action(label,fn) {
+  const b=text("button",label);
+  b.type="button"; b.onclick=fn;
+  return b;
+}
+function pdfUrl(file) {
+  return siteBase+"library/"+encodeURIComponent(file);
+}
+function useLink(id,url) {
+  if (!url) return;
+  $(id).href=url; $(id).hidden=false;
+}
+function renderBooks() {
+  const words=$("bookSearch").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  $("books").replaceChildren();
+  for (const b of books) {
+    if (!words.every(w=>b.join(" ").toLowerCase().includes(w))) continue;
+    const a=link("",pdfUrl(b[1]));
+    a.className="card";
+    a.append(text("h3",b[0]),text("p",b[2]));
+    $("books").append(a);
+  }
+  $("bookStatus").textContent=$("books").children.length ? "" : "未找到相符典藏。";
+}
+function rpc(name,...args) {
+  return new Promise((resolve,reject)=>{
+    google.script.run.withSuccessHandler(resolve)
+      .withFailureHandler(e=>reject(new Error(e.message || String(e))))[name](...args);
+  });
+}
+async function work(fn) {
+  if (busy) return;
+  busy=true;
+  document.querySelectorAll("#studio button").forEach(b=>b.disabled=true);
+  try { await fn(); }
+  catch(e) { $("message").textContent="未完成："+e.message; }
+  finally {
+    busy=false;
+    document.querySelectorAll("#studio button").forEach(b=>b.disabled=false);
+  }
+}
+function blank() {
+  return {id:"",rev:0,name:"",kind:"食譜研發",version:"V1",files:[]};
+}
+function openEditor(r,copy=false) {
+  current=JSON.parse(JSON.stringify(r));
+  if (copy) {
+    current.id=""; current.rev=0; current.version="";
+  }
+  for (const k of fields) $("editor").elements.namedItem(k).value=current[k] || "";
+  $("files").value="";
+  $("existingFiles").replaceChildren();
+  for (const f of current.files || []) {
+    const p=text("p","");
+    p.append(link(f.name,f.url));
+    $("existingFiles").append(p);
+  }
+  $("publishPanel").hidden=true;
+  $("editor").hidden=false;
+  $("editor").elements.namedItem(copy?"version":"name").focus();
+}
+function detail(r,includePrivate=false) {
+  const a=document.createElement("article");
+  a.append(text("h3",r.name+" · "+r.version));
+  const items={kind:"類型",story:"故事",...recipeFields};
+  if (includePrivate) {
+    items.change="這次改了什麼";
+    items.privateNote="私人成本／內部備註";
+  }
+  for (const [k,label] of Object.entries(items)) {
+    if (!r[k]) continue;
+    const p=text("p",r[k]); p.className="text";
+    a.append(text("h4",label),p);
+  }
+  return a;
+}
+function printRecipe(r) {
+  $("printArea").replaceChildren(text("small","Chef Kit Heritage · 研發手記"),detail(r));
+  document.body.classList.add("printing");
+  window.print();
+}
+window.addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+
+function renderDrafts() {
+  const q=$("draftSearch").value.trim().toLowerCase();
+  $("draftList").replaceChildren();
+  for (const r of drafts) {
+    const hay=[...fields.map(k=>r[k]),...(r.files||[]).map(f=>f.name)].join(" ").toLowerCase();
+    if (q && !hay.includes(q)) continue;
+    const a=document.createElement("article");
+    a.append(text("h3",r.name+" · "+r.version));
+    a.append(text("p",r.kind+" · "+new Date(r.updated).toLocaleDateString()));
+    const more=document.createElement("details");
+    more.append(text("summary","查看配方與原檔"),detail(r,true));
+    for (const f of r.files||[]) {
+      const p=text("p",""); p.append(link("開啟原檔："+f.name,f.url)); more.append(p);
+    }
+    a.append(more);
+    const bar=document.createElement("div"); bar.className="actions";
+    bar.append(
+      action("修改",()=>openEditor(r)),
+      action("另存版本",()=>openEditor(r,true)),
+      action("打印配方卡",()=>printRecipe(r)),
+      action("預覽並公開",()=>openPublish(r))
+    );
+    a.append(bar); $("draftList").append(a);
+  }
+  if (!$("draftList").children.length) $("draftList").append(text("p","目前沒有相符手記。"));
+}
+async function refresh() {
+  drafts=await rpc("listDrafts");
+  renderDrafts();
+}
+function readBase64(file) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result).split(",")[1]);
+    reader.onerror=()=>reject(new Error("讀取附件失敗："+file.name));
+    reader.readAsDataURL(file);
+  });
+}
+$("editor").onsubmit=e=>{
+  e.preventDefault();
+  work(async()=>{
+    const r={...current};
+    for (const k of fields) r[k]=$("editor").elements.namedItem(k).value.trim();
+    if (!r.name||!r.version) throw new Error("請填名稱和版本。");
+    const files=[...$("files").files];
+    if (files.some(f=>f.size>8*1024*1024))
+      throw new Error("此上傳表單每個檔案上限 8 MB，請先縮小較大的附件。");
+    $("message").textContent="正在保存……";
+    // 先存文字。每個成功的附件隨即寫入草稿，避免重試時重複。
+    current=await rpc("saveDraft",r);
+    for (let i=0;i<files.length;i++) {
+      const f=files[i];
+      $("message").textContent="正在上傳 "+(i+1)+"/"+files.length+"："+f.name;
+      try {
+        current=await rpc("addAttachment",current.id,current.rev,f.name,
+                          f.type||"application/octet-stream",await readBase64(f));
+      } catch(err) {
+        $("files").value="";
+        await refresh();
+        openEditor(drafts.find(x=>x.id===current.id)||current);
+        throw new Error("文字已存。請核對已有附件，再選未上傳的檔案。"+err.message);
       }
-      document.getElementById("status").textContent = !terms.length ? ""
-        : count ? "找到 " + count + " 份典藏。" : "未找到相符典藏，可試其他菜名。";
-    });
-  </script>
+    }
+    $("editor").hidden=true;
+    await refresh();
+    $("message").textContent="已存入私人 Google Drive。";
+  });
+};
+function checkOption(label,key,value,initial=false) {
+  const l=document.createElement("label"),c=document.createElement("input");
+  c.type="checkbox"; c.dataset.group=key; c.value=value; c.checked=initial;
+  c.onchange=renderPreview; l.append(c," "+label); $("publishOptions").append(l);
+}
+function choices(group) {
+  return [...$("publishOptions").querySelectorAll("input:checked")]
+    .filter(c=>c.dataset.group===group).map(c=>c.value);
+}
+function renderPreview() {
+  const r={name:selected.name,version:selected.version,kind:selected.kind,story:selected.story};
+  for (const k of choices("field")) r[k]=selected[k];
+  const card=detail(r);
+  for (const f of selected.files.filter(f=>choices("file").includes(f.id)))
+    card.append(text("p","公開附件："+f.name));
+  $("preview").replaceChildren(card);
+}
+function openPublish(r) {
+  selected=r; $("editor").hidden=true; $("publishPanel").hidden=false;
+  $("publishOptions").replaceChildren();
+  for (const [k,label] of Object.entries(recipeFields))
+    if (r[k]) checkOption("公開"+label,"field",k);
+  for (const f of r.files) checkOption("公開副本："+f.name,"file",f.id);
+  renderPreview(); $("publishPanel").scrollIntoView();
+}
+$("confirmPublish").onclick=()=>work(async()=>{
+  if (!confirm("把預覽中的內容和勾選的附件放進公開作品文件夾？")) return;
+  const url=await rpc("publishDraft",selected.id,selected.rev,choices("field"),choices("file"));
+  $("publishPanel").hidden=true;
+  $("message").replaceChildren(text("span","已建立公開版本。 "),link("查看作品",url));
+});
+$("bookLink").href=pdfUrl(books[0][1]);
+useLink("publicLink",PUBLIC_FOLDER_URL);
+if (!onGoogle) useLink("adminLink",ADMIN_URL);
+$("bookSearch").oninput=renderBooks; renderBooks();
+$("newButton").onclick=()=>openEditor(blank());
+$("cancelButton").onclick=()=>{$("editor").hidden=true};
+$("cancelPublish").onclick=()=>{$("publishPanel").hidden=true};
+$("draftSearch").oninput=renderDrafts;
+$("refreshButton").onclick=()=>work(refresh);
+if (onGoogle) {
+  $("studio").hidden=false;
+  $("library").hidden=true;
+  work(async()=>{
+    const cfg=await rpc("getStudioInfo");
+    useLink("publicLink",cfg.publicUrl);
+    await refresh();
+  });
+}
+</script>
 </body>
 </html>
