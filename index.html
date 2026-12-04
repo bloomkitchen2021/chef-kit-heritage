@@ -439,4 +439,246 @@ if (onGoogle) {
 }
 </script>
 </body>
+  <style>
+  #heritage-cover {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #f5f2e9;
+    color: #203f32;
+  }
+  #heritage-cover[hidden],
+  #classic-shelf[hidden] { display: none !important; }
+
+  body.cover-open > :not(#heritage-cover):not(script):not(style) {
+    display: none !important;
+  }
+
+  #heritage-cover .book-face {
+    position: relative;
+    width: min(100%, 70svh, 660px);
+    aspect-ratio: 1077 / 1536;
+    background: #faf7ee url("./library/1796387451826.jpg.jpeg")
+                center / contain no-repeat;
+  }
+  #heritage-cover .cover-copy {
+    position: absolute;
+    top: 24%;
+    left: 10%;
+    right: 9%;
+  }
+  #heritage-cover small {
+    color: #375345;
+    font: 1rem Georgia, serif;
+    letter-spacing: .06em;
+  }
+  #heritage-cover h1 {
+    margin: 8px 0 24px;
+    color: #203f32;
+    font: 500 clamp(2.3rem, 8vw, 4.1rem)/1.2 "Songti TC", serif;
+  }
+  #enter-recipes {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 4px;
+    background: #173c31;
+    color: #fffaf0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  #classic-shelf {
+    max-width: 1040px;
+    margin: auto;
+    padding: 24px clamp(18px, 4vw, 36px) 12px;
+    color: #213c30;
+  }
+  #classic-shelf nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+  }
+  #classic-shelf nav a { color: #315444; }
+  #classic-shelf h2 {
+    margin: 24px 0 12px;
+    font: 600 clamp(1.7rem, 4vw, 2.4rem)/1.3 "Songti TC", serif;
+  }
+  #classic-shelf input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #b7c1b5;
+    border-radius: 4px;
+    background: #fff;
+    color: #213c30;
+    font: inherit;
+  }
+  #classic-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  #classic-cards a {
+    min-width: 0;
+    padding: 16px;
+    color: #213c30;
+    background: #fffdf8;
+    border: 1px solid #d3d6cb;
+    border-top: 3px solid #355644;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  #classic-cards a:hover strong,
+  #classic-cards a:focus-visible strong { text-decoration: underline; }
+  #classic-cards strong, #classic-cards span { display: block; }
+  #classic-cards span {
+    margin-top: 5px;
+    font-size: .94rem;
+    color: #526357;
+  }
+  #classic-cards a[hidden] { display: none; }
+  #portfolio, #portfolio * { min-width: 0; overflow-wrap: anywhere; }
+  #portfolio iframe { max-width: 100%; }
+
+  @media (max-width: 700px) {
+    #classic-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 460px) {
+    #classic-cards { grid-template-columns: 1fr; }
+    #classic-cards a { padding: 13px 15px; }
+  }
+</style>
+
+<section id="heritage-cover" aria-labelledby="heritage-title">
+  <div class="book-face">
+    <div class="cover-copy">
+      <small lang="en">Chef Kit Heritage</small>
+      <h1 id="heritage-title">廚藝手記</h1>
+      <button id="enter-recipes" type="button">翻開食譜 →</button>
+    </div>
+  </div>
+</section>
+
+<section id="classic-shelf" aria-labelledby="classic-title" hidden>
+  <nav>
+    <a href="#cover">← 返回封面</a>
+    <span lang="en">Chef Kit Heritage</span>
+  </nav>
+
+  <h2 id="classic-title" tabindex="-1">經典食譜典藏</h2>
+  <input id="classic-search" type="search"
+         aria-label="搜尋九份經典典藏"
+         placeholder="搜尋典藏，例如：蝦餃、海南雞飯、Rendang">
+
+  <div id="classic-cards">
+    <a href="./library/Chef_Kit_點心手記_V5_最终校核母稿 (1) (1).pdf"
+       data-words="点心 虾饺 烧卖 叉烧包 har gow siu mai">
+      <strong>點心手記</strong><span>蝦餃、燒賣、包點與麵皮</span>
+    </a>
+    <a href="./library/chef-kit-chinese-recipes.pdf"
+       data-words="中餐 猪脚醋 梅菜 粤菜">
+      <strong>中餐典藏</strong><span>家常菜、粵菜與宴席配方</span>
+    </a>
+    <a href="./library/chef-kit-malay-recipes.pdf"
+       data-words="马来西亚 马来餐 laksa rendang">
+      <strong>馬來西亞味道</strong><span>Rendang、Laksa 與南洋風味</span>
+    </a>
+    <a href="./library/chef-kit-desserts.pdf"
+       data-words="甜点 糖水 杨枝甘露 芒果布丁">
+      <strong>甜點、糕點與糖水</strong><span>楊枝甘露、布丁與中式糕點</span>
+    </a>
+    <a href="./library/chef-kit-sauces.pdf"
+       data-words="酱料 腌料 xo 黑椒酱">
+      <strong>醬料與醃料</strong><span>XO 醬、黑椒醬與基礎調味</span>
+    </a>
+    <a href="./library/chef-kit-soups.pdf"
+       data-words="汤 高汤 上汤 老火汤">
+      <strong>湯與高湯</strong><span>上湯、湯底與老火湯</span>
+    </a>
+    <a href="./library/chef-kit-hainanese-chicken-rice.pdf"
+       data-words="海南鸡饭 白切鸡 chicken rice">
+      <strong>海南雞飯</strong><span>白切雞、雞油飯與佐醬</span>
+    </a>
+    <a href="./library/chef-kit-roots-and-craft-notebook.pdf"
+       data-words="根与匠艺 金鱼虾饺 黑天鹅 客家酿 roots craft">
+      <strong>Roots &amp; Craft｜根與匠藝</strong><span>三味點心創作手記</span>
+    </a>
+    <a href="./library/mhstorytelling 1.pdf" data-words="mh storytelling">
+      <strong>MH Storytelling</strong><span>作品故事與講義</span>
+    </a>
+  </div>
+
+  <p id="classic-empty" role="status" hidden>沒有找到相符的典藏。</p>
+</section>
+
+<script>
+(() => {
+  const cover = document.getElementById("heritage-cover");
+  const shelf = document.getElementById("classic-shelf");
+  const main = document.querySelector("body > main");
+  const oldHeader = document.querySelector("body > header");
+  const library = document.getElementById("library");
+  const portfolio = document.getElementById("portfolio");
+
+  // 如果代表作被贴进了旧目录，先移出来，避免跟旧目录一起隐藏。
+  if (library && portfolio && library.contains(portfolio)) {
+    library.after(portfolio);
+  }
+
+  document.body.prepend(cover);
+  if (main) main.before(shelf);
+  else cover.after(shelf);
+
+  // 保留原首页的主厨入口；即使旧脚本未显示按钮，也沿用已有网址。
+  const admin = document.getElementById("adminLink");
+  const adminUrl = admin?.getAttribute("href") ||
+    (typeof ADMIN_URL === "string" ? ADMIN_URL : "");
+  if (adminUrl) {
+    const link = document.createElement("a");
+    link.href = adminUrl;
+    link.textContent = "主廚後台 ↗";
+    shelf.querySelector("nav").append(link);
+  }
+
+  if (oldHeader) oldHeader.hidden = true;
+  if (library) library.hidden = true;
+
+  function showScreen() {
+    const atCover = !location.hash || location.hash === "#cover";
+    document.body.classList.toggle("cover-open", atCover);
+    cover.hidden = !atCover;
+    shelf.hidden = atCover;
+
+    if (atCover || location.hash === "#recipes") {
+      window.scrollTo(0, 0);
+    }
+    if (location.hash === "#recipes") {
+      document.getElementById("classic-title").focus({preventScroll: true});
+    }
+    if (location.hash === "#portfolio" && portfolio) {
+      portfolio.scrollIntoView();
+    }
+  }
+
+  document.getElementById("enter-recipes").onclick = () => {
+    location.hash = "recipes";
+  };
+  window.addEventListener("hashchange", showScreen);
+
+  const cards = [...document.querySelectorAll("#classic-cards a")];
+  document.getElementById("classic-search").oninput = event => {
+    const terms = event.target.value.trim().toLowerCase().split(/\s+/);
+    for (const card of cards) {
+      const text = (card.textContent + " " + card.dataset.words).toLowerCase();
+      card.hidden = !terms.every(term => text.includes(term));
+    }
+    document.getElementById("classic-empty").hidden =
+      cards.some(card => !card.hidden);
+  };
+
+  showScreen();
+})();
+</script>
 </html>
